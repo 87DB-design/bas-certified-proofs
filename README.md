@@ -1,6 +1,6 @@
 # Bean Applied Sciences R&D — Certified Proofs
 
-Author: Anthony Bean / Bean Applied Sciences R&D.
+Author: Anthony Bean / Bean Applied Sciences R&D. License: MIT (see LICENSE).
 
 Lean 4 proofs, zero imports, kernel `decide` / core tactics. Every file
 compiles standalone with Lean 4.36:
@@ -18,7 +18,7 @@ These are parameter checks, lifts, bounds arithmetic, and small general
 kernel lemmas — not proofs of the named theories (no Fargues–Fontaine,
 p-adic Langlands, Iwasawa main conjecture, SNARK soundness, etc.).
 
-Current: 18 Lean files, 47 theorems, all compiling zero-import.
+Current: 19 Lean files, 47 theorems, all compiling zero-import.
 
 - PadicProofs Lv1–Lv5: sqrt(2) in Z_7 three keys + lifts to 7^16, conjugate,
   i in Z_5, Teichmüller lift, corrected Witt carry (=1, scaffold draft said 6),
@@ -57,4 +57,3 @@ Private keys (`*.priv`) are gitignored and must never be committed.
   statements were trivial arithmetic wearing theory names.
 - Rust verifier, PQ vault/signer (ML-KEM/ML-DSA), in-toto adapter: design
   sketch only; no tested implementation yet.
-- License: see LICENSE (MIT) — owner's choice pending.
