@@ -18,7 +18,7 @@ These are parameter checks, lifts, bounds arithmetic, and small general
 kernel lemmas — not proofs of the named theories (no Fargues–Fontaine,
 p-adic Langlands, Iwasawa main conjecture, SNARK soundness, etc.).
 
-Current: 19 Lean files, 47 theorems, all compiling zero-import.
+Current: 31 Lean files, 99 theorems, all compiling zero-import.
 
 - PadicProofs Lv1–Lv5: sqrt(2) in Z_7 three keys + lifts to 7^16, conjugate,
   i in Z_5, Teichmüller lift, corrected Witt carry (=1, scaffold draft said 6),
@@ -33,8 +33,19 @@ Current: 19 Lean files, 47 theorems, all compiling zero-import.
   squares over Nat.
 - QuantumProofs Lv1–Lv2: Steane [[7,1,3]] dimensions/distance, CHSH bound
   arithmetic.
-- VerifiedKernels: transversality T(w) examples, wave energy/dispersion
-  examples, Kyber NTT butterfly bounds + Steane syndrome injectivity (general).
+- VerifiedKernels: transversality T(w) exact counts (|GL(2,3)|=48,
+  |Stab_T|=16, |Stab_L|=48; T-preservers are orthogonal similitudes),
+  wave energy/dispersion examples, Kyber NTT butterfly bounds + Steane
+  syndrome injectivity (general).
+- Cards: the exact Lean sources carried in the QR codes of thirteen
+  checked infographic cards (Curve37a1, Carrier001, FRACTRAN cryptids and
+  dictionary, ShtukaGlider honest-scope, EinsteinTile/Spectre, WrapDrive
+  1.0472=pi/3, SecretPattern, GodelNumbering, ArchiveKey, TheLeader,
+  MusicalDna). Each card's QR holds its file as readable plain text plus a
+  final SHA-256 line covering the lines above; scan, delete the last line,
+  rehash, compare, then run lean. Card scope is stated on each card:
+  identified theorems are not reproved, lore is labeled lore, and TheLeader
+  arithmetic is from the printed platform card, not verified onchain.
 
 ## Tools
 
@@ -43,6 +54,10 @@ Current: 19 Lean files, 47 theorems, all compiling zero-import.
   with a root signature. `--verify` re-checks hash + signature per file.
 - `tools/ed25519_pure.py` — pure-Python RFC 8032 Ed25519 (stdlib only,
   slow; manifest signing only). Tested against RFC 8032 test vector 1.
+- `tools/make_card.py` — builds a QR-Lean card from a picture and a .lean
+  file: compiles the Lean first and refuses on failure or on
+  sorry/native_decide/axiom, embeds the exact source plus its SHA-256 line
+  in the QR, and decodes the finished card back to verify the match.
 - `tools/test_tools.py` — end-to-end: RFC vector, build, verify, tamper
   detection, QR decode round-trip (if zxingcpp installed).
 
