@@ -1,0 +1,10 @@
+*.priv
+*.pem
+*.key
+.lake/
+build/
+*.olean
+__pycache__/
+*.pyc
+.venv/
+dist/

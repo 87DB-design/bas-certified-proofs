@@ -1,0 +1,21 @@
+name: Verify Lean proofs and Python tools
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile every Lean file
+        run: |
+          for f in $(find . -name '*.lean' | sort); do echo "== $f"; lean "$f"; done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python deps
+        run: pip install -r requirements.txt
+      - name: Test QR card + manifest tools
+        run: python3 tools/test_tools.py
