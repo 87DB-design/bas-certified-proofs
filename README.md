@@ -57,4 +57,4 @@ Private keys (`*.priv`) are gitignored and must never be committed.
   statements were trivial arithmetic wearing theory names.
 - Rust verifier, PQ vault/signer (ML-KEM/ML-DSA), in-toto adapter: design
   sketch only; no tested implementation yet.
-- License: see LICENSE-PLACEHOLDER.md — owner's choice pending.
+- License: see LICENSE (MIT) — owner's choice pending.
