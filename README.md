@@ -57,3 +57,11 @@ Private keys (`*.priv`) are gitignored and must never be committed.
   statements were trivial arithmetic wearing theory names.
 - Rust verifier, PQ vault/signer (ML-KEM/ML-DSA), in-toto adapter: design
   sketch only; no tested implementation yet.
+
+## Related Bean Applied Sciences R&D repositories
+
+- [r3XOF](https://github.com/87DB-design/r3XOF) — balanced-ternary hash; GF(27) S-box formalized in Lean (`lean/`)
+- [bt-alu](https://github.com/87DB-design/bt-alu) — balanced-ternary ALU, Lean formalization
+- [TW-Rx_4_SOL](https://github.com/87DB-design/TW-Rx_4_SOL) — QEF-GCPED specification package
+
+The signing tools in `tools/` certify Lean files from any of these repositories the same way they certify this one.
